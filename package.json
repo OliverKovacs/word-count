@@ -2,7 +2,7 @@
   "name": "word-count",
   "displayName": "Word Count",
   "description": "Live word count",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "Oliver Kovacs",
   "license": "MIT",
   "repository": {
@@ -33,7 +33,46 @@
         "command": "word-count.details",
         "title": "Word Count: Details"
       }
-    ]
+    ],
+    "configuration": {
+        "type": "object",
+        "title": "word-count configuration",
+        "properties": {
+            "word-count.activateLanguageId": {
+                "type": "array",
+                "default": [
+                "markdown",
+                "plaintext"
+                ],
+                "description": "The languages to activate this extension. Reload to take effect."
+            },
+            "word-count.countSplitRegexp": {
+                "type": "string",
+                "default": "\\s+",
+                "description": "The regular expression to split words. Example: \\s+"
+            },
+            "word-count.countMatchRegexp": {
+                "type": "string",
+                "default": "",
+                "description": "The regular expression to match words, overriding countSplitRegexp. Example: [\\w-']+\\b"
+            },
+            "word-count.filterExcludeRegexp": {
+                "type": "string",
+                "default": "",
+                "description": "The regular expression to exclude words. It works after splitting or matching."
+            },
+            "word-count.filterEmpty": {
+                "type": "boolean",
+                "default": true,
+                "description": "Filter empty words after splitting or matching."
+            },
+            "word-count.maxCharLimit": {
+                "type": "number",
+                "default": -1,
+                "description": "The maximum number of characters to count. -1 means no limit."
+            }
+        }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
