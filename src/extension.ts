@@ -5,8 +5,8 @@ import * as vscode from 'vscode';
 export function activate({ subscriptions }: vscode.ExtensionContext) {
   // creates the status bar word counter
   const statusBarItem = vscode.window.createStatusBarItem(
-    vscode.StatusBarAlignment.Left,
-    0
+    vscode.StatusBarAlignment.Right,
+    100
   );
 
   // registers the word-count.show, hide commands which show/hide the status bar
