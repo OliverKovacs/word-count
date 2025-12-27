@@ -3,10 +3,29 @@
 import * as vscode from 'vscode';
 
 export function activate({ subscriptions }: vscode.ExtensionContext) {
+  // gets the position configuration and returns alignment and priority
+  const getPositionConfig = (): { alignment: vscode.StatusBarAlignment; priority: number } => {
+    const config = vscode.workspace.getConfiguration('word-count');
+    const position = config.get<string>('position', 'leftmostRight');
+
+    if (position === 'rightmostLeft') {
+      return {
+        alignment: vscode.StatusBarAlignment.Left,
+        priority: 0
+      };
+    } else {
+      return {
+        alignment: vscode.StatusBarAlignment.Right,
+        priority: 10000
+      };
+    }
+  };
+
   // creates the status bar word counter
-  const statusBarItem = vscode.window.createStatusBarItem(
-    vscode.StatusBarAlignment.Right,
-    10000
+  let positionConfig = getPositionConfig();
+  let statusBarItem = vscode.window.createStatusBarItem(
+    positionConfig.alignment,
+    positionConfig.priority
   );
 
   // registers the word-count.show, hide commands which show/hide the status bar
@@ -73,6 +92,28 @@ export function activate({ subscriptions }: vscode.ExtensionContext) {
 
   vscode.workspace.onDidChangeTextDocument(setWordCount);
   vscode.window.onDidChangeTextEditorSelection(setWordCount);
+
+  // listen for configuration changes to update position
+  subscriptions.push(
+    vscode.workspace.onDidChangeConfiguration((e) => {
+      if (e.affectsConfiguration('word-count.position')) {
+        // dispose the old status bar item
+        statusBarItem.dispose();
+
+        // create a new one with the updated position
+        positionConfig = getPositionConfig();
+        statusBarItem = vscode.window.createStatusBarItem(
+          positionConfig.alignment,
+          positionConfig.priority
+        );
+
+        // reapply settings
+        statusBarItem.command = 'word-count.details';
+        setWordCount();
+        statusBarItem.show();
+      }
+    })
+  );
 }
 
 export function deactivate() {}
