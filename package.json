@@ -33,7 +33,25 @@
         "command": "word-count.details",
         "title": "Word Count: Details"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Word Count",
+      "properties": {
+        "word-count.position": {
+          "type": "string",
+          "default": "leftmostRight",
+          "enum": [
+            "rightmostLeft",
+            "leftmostRight"
+          ],
+          "enumDescriptions": [
+            "Display at the rightmost position on the left side of the status bar",
+            "Display at the leftmost position on the right side of the status bar"
+          ],
+          "description": "Position of the word count in the status bar"
+        }
+      }
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
